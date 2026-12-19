@@ -15,24 +15,36 @@
 
                 @foreach($katalogs as $katalog)
                 <div class="col-md-3">
-                    <div class="card layanan-card">
+                    <!-- 1. Tambahkan h-100 agar tinggi card memenuhi kolom -->
+                    <div class="card layanan-card h-100">
                         
-                        <img src="{{ asset('storage/katalog/' . $katalog->gambar) }}" class="card-img-top" alt="makeup">
+                        <!-- 2. Tambahkan style height dan object-fit agar gambar seragam -->
+                        <img src="{{ asset('storage/katalog/' . $katalog->gambar) }}" 
+                             class="card-img-top" 
+                             alt="makeup" 
+                             style="height: 250px; object-fit: cover;">
                         
-                        <div class="card-body">
+                        <!-- 3. Jadikan card-body sebagai flex-column -->
+                        <div class="card-body d-flex flex-column">
                             <h5 class="card-title">
-                                {{ $katalog->nama_layanan }}
-                            </h5>
-                            <p class="card-text">
-                                {{ $katalog->deskripsi }}
-                            </p>
-                            <h5 class="card-pay mb-0">
-                                Rp. {{ number_format($katalog->harga, 0, ',', '.') }}
+                                {{ $katalog->nama_katalog}}
                             </h5>
                             
-                            <a href="/pesan/{{ $katalog->id_katalog }}" class="btn submit w-100 mt-3 text-white" style="background-color: #A9265B; border-radius: 10px;">
-                                Booking Ini
-                            </a>
+                            <!-- 4. Batasi teks deskripsi maksimal 3 baris agar rapi -->
+                            <p class="card-text" style="display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; text-overflow: ellipsis;">
+                                {{ $katalog->deskripsi }}
+                            </p>
+                            
+                            <!-- 5. Bungkus harga dan tombol, lalu beri margin-top: auto (mt-auto) -->
+                            <div class="mt-auto">
+                                <h5 class="card-pay mb-0">
+                                    Rp. {{ number_format($katalog->harga, 0, ',', '.') }}
+                                </h5>
+                                
+                                <a href="/pesan/{{ $katalog->id_katalog }}" class="btn submit w-100 mt-3 text-white" style="background-color: #A9265B; border-radius: 10px;">
+                                    Booking Ini
+                                </a>
+                            </div>
                         </div>
                     </div>
                 </div>

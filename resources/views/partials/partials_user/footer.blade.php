@@ -15,11 +15,9 @@
                 <h6 class="footer-title">Menu Kami</h6>
                 <ul class="list-unstyled">
                     <li><a href="/" class="footer-link">Beranda</a></li>
-                    <li><a href="" class="footer-link">Katalog</a></li>
-                    <li><a href="/ulasan" class="footer-link">Testimoni</a></li>
-                    <li class="mt-2">
-                        <a href="/register" class="btn-admin">Daftar Akun</a>
-                    </li>
+                    <li><a href="/katalog" class="footer-link">Katalog</a></li>
+                    <li><a href="/testimoni" class="footer-link">Testimoni</a></li>
+                    
                 </ul>
             </div>
 

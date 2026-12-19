@@ -2,12 +2,12 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-width=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Booking - Elora Beauty</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
-        /* Base & Sidebar Styles (Sama seperti beranda) */
+        /* Base & Sidebar Styles */
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
         body { display: flex; height: 100vh; background-color: #FCEEF5; }
         .sidebar { width: 250px; background-color: #A9265B; color: white; display: flex; flex-direction: column; justify-content: space-between; }
@@ -37,9 +37,10 @@
         .badge { padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: bold; display: inline-block; text-align: center; }
         .badge-orange { background-color: #FFF3E0; color: #E65100; } /* Menunggu */
         .badge-green { background-color: #E8F5E9; color: #2E7D32; } /* Selesai / Dikonfirmasi */
+        .badge-red { background-color: #FFEBEE; color: #C62828; } /* Ditolak */
 
         /* Form Update Status */
-        .status-form { display: flex; gap: 5px; align-items: center; }
+        .status-form { display: flex; flex-direction: column; gap: 5px; align-items: flex-start; }
         .status-select { padding: 5px; border: 1px solid #D67A9C; border-radius: 5px; color: #A9265B; outline: none; }
         .btn-update { background-color: #A9265B; color: white; border: none; padding: 6px 10px; border-radius: 5px; cursor: pointer; font-size: 12px; }
         .btn-update:hover { background-color: #8C1C49; }
@@ -139,6 +140,8 @@
                         <td>
                             @if($pesanan->status_pesanan == 'menunggu konfirmasi')
                                 <span class="badge badge-orange">Menunggu</span>
+                            @elseif($pesanan->status_pesanan == 'ditolak')
+                                <span class="badge badge-red">Ditolak</span>
                             @else
                                 <span class="badge badge-green">{{ ucfirst($pesanan->status_pesanan) }}</span>
                             @endif
@@ -146,12 +149,23 @@
                         <td>
                             <form action="{{ route('admin.booking.update', $pesanan->id_pesanan) }}" method="POST" class="status-form">
                                 @csrf
-                                <select name="status" class="status-select">
-                                    <option value="menunggu konfirmasi" {{ $pesanan->status_pesanan == 'menunggu konfirmasi' ? 'selected' : '' }}>Menunggu</option>
-                                    <option value="dikonfirmasi" {{ $pesanan->status_pesanan == 'dikonfirmasi' ? 'selected' : '' }}>Dikonfirmasi</option>
-                                    <option value="selesai" {{ $pesanan->status_pesanan == 'selesai' ? 'selected' : '' }}>Selesai</option>
-                                </select>
-                                <button type="submit" class="btn-update">Update</button>
+                                <div style="display: flex; gap: 5px; align-items: center;">
+                                    <select name="status" class="status-select" onchange="toggleAlasan(this, '{{ $pesanan->id_pesanan }}')">
+                                        <option value="menunggu konfirmasi" {{ $pesanan->status_pesanan == 'menunggu konfirmasi' ? 'selected' : '' }}>Menunggu</option>
+                                        <option value="dikonfirmasi" {{ $pesanan->status_pesanan == 'dikonfirmasi' ? 'selected' : '' }}>Dikonfirmasi</option>
+                                        <option value="selesai" {{ $pesanan->status_pesanan == 'selesai' ? 'selected' : '' }}>Selesai</option>
+                                        <option value="ditolak" {{ $pesanan->status_pesanan == 'ditolak' ? 'selected' : '' }}>Ditolak</option>
+                                    </select>
+                                    <button type="submit" class="btn-update">Update</button>
+                                </div>
+                                
+                                <input type="text" 
+                                       id="input-alasan-{{ $pesanan->id_pesanan }}" 
+                                       name="alasan_tolak" 
+                                       class="status-select" 
+                                       placeholder="Tulis alasan ditolak..." 
+                                       value="{{ $pesanan->alasan_tolak }}" 
+                                       style="display: {{ $pesanan->status_pesanan == 'ditolak' ? 'block' : 'none' }}; width: 100%; margin-top: 5px; font-size: 12px;">
                             </form>
                         </td>
                     </tr>
@@ -165,5 +179,17 @@
         </div>
     </main>
 
+    <script>
+        function toggleAlasan(selectObj, idPesanan) {
+            var inputAlasan = document.getElementById('input-alasan-' + idPesanan);
+            if (selectObj.value === 'ditolak') {
+                inputAlasan.style.display = 'block';
+                inputAlasan.setAttribute('required', 'required');
+            } else {
+                inputAlasan.style.display = 'none';
+                inputAlasan.removeAttribute('required');
+            }
+        }
+    </script>
 </body>
 </html>

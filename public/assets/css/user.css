@@ -65,7 +65,7 @@
 }
 
 .subjudul {
-    color: #F974AE;
+    color: #e72e72;
     font-size: 12px;
     font-weight: 800;
 }
@@ -73,11 +73,11 @@
 .judul-tentang {
     font-size: 52px;
     font-weight: 700;
-    color: #F974AE;
+    color: #e72e72;
 }
 
 .isi-tentang {
-    color: #F974AE;
+    color: #e72e72;
     max-width: 500px;
     font-size: 16px;
 }

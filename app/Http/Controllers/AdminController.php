@@ -46,6 +46,11 @@ class AdminController extends Controller
 
         $pesanan = Pemesanan::findOrFail($id_pesanan);
         $pesanan->status_pesanan = $request->status;
+        if ($request->status === 'ditolak') {
+        $pesanan->alasan_tolak = $request->alasan_tolak;
+    } else {
+        $pesanan->alasan_tolak = null;
+    }
         $pesanan->save();
 
         return redirect()->back()->with('success', 'Status pesanan berhasil diperbarui!');

@@ -18,7 +18,8 @@ class Pemesanan extends Model
         'tanggal', 
         'waktu', 
         'lokasi', 
-        'status_pesanan'
+        'status_pesanan',
+        'alasan_tolak',
     ];
 
     // Pemesanan ini dimiliki oleh satu Customer (Belongs To)
