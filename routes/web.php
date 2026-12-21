@@ -49,7 +49,7 @@ Route::middleware(['auth'])->group(function () {
 });
 
 
-Route::middleware(['auth'])->prefix('admin')->group(function () {
+Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function () {
     
     Route::get('/', [AdminController::class, 'index'])->name('admin.beranda');
     Route::post('/logout', [AdminController::class, 'logout'])->name('admin.logout');
